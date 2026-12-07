@@ -28,3 +28,13 @@ The curl exit code is also used to determine whether the connection was establis
 - `AC_CHECK_CONNECTION_TIMEOUT`: Specifies the maximum time (integer, in seconds) allowed for establishing a connection to the server before the request is aborted. Default: `8` seconds.
 - `AC_CHECK_CONNECTION_MAX_TIMEOUT`: Specifies the maximum total time (integer, in seconds) allowed for the entire request (including connection, data transfer, and response) before it is aborted. Default: `20` seconds.
 - `AC_CHECK_NETWORK_EXTRA_URL_PARAMETERS`: Additional URLs to check, defined as a comma separated list (e.g. `https://url1.com`, `https://url2.com`).
+
+## Running tests
+
+Requires [RSpec](https://rspec.info) gem and Ruby standard library (Coverage). No Gemfile or Bundler needed.
+
+```bash
+ruby test/test_main.rb
+```
+
+Tests never reach the network or run `curl`; the `colored` gem is optional in the test environment. A coverage report is printed at the end of each run.
