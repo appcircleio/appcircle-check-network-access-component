@@ -1,6 +1,10 @@
 #!/usr/bin/env ruby
 require 'open3'
-require 'colored'
+begin
+  require 'colored'
+rescue LoadError
+  # colored not available (e.g. bare test environment); color helpers are stubbed by tests
+end
 require 'shellwords'
 require 'json'
 require 'net/http'
@@ -64,6 +68,7 @@ end
 
 def classify(code, exit_status)
   return [:fail, "transport error (exit #{exit_status})"] if exit_status != 0 || code == "000"
+  raise ArgumentError, "classify: HTTP code is nil (exit #{exit_status})" if code.nil?
   return [:success, "success"] if code.start_with?("2")
   return [:warn, "redirect"] if code.start_with?("3")
   return [:fail, "client error"] if code.start_with?("4")
@@ -104,6 +109,7 @@ def http_status_message(code)
 end
 
 def get_better_explanation(code, exit_code, time_total, connect_timeout, max_time, effective_url)
+  raise ArgumentError, "get_better_explanation: HTTP code is nil (exit #{exit_code})" if code.nil?
   messages = []
 
   exit_msg = CURL_EXIT_MESSAGES[exit_code] || "Unknown exit code"
@@ -233,5 +239,6 @@ def main
   end
 end
 
-
-main
+if __FILE__ == $PROGRAM_NAME
+  main
+end
